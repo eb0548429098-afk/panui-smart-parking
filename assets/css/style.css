@@ -96,6 +96,8 @@ code, pre { font-family: var(--mono); direction: ltr; }
 }
 .nav-links a:hover { color: var(--text); background: var(--surface); text-decoration: none; }
 .nav-links a[aria-current="page"] { color: #04140b; background: var(--free); }
+.nav-links a.nav-app { color: var(--free); border: 1px solid rgba(34, 209, 122, .5); }
+.nav-links a.nav-app:hover { background: rgba(34, 209, 122, .12); }
 .nav-toggle {
   display: none; background: none; border: 1px solid var(--line); color: var(--text);
   width: 44px; height: 44px; border-radius: 12px; cursor: pointer; padding: 0;

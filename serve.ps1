@@ -13,9 +13,10 @@ $mime = @{
   '.html' = 'text/html; charset=utf-8'; '.css' = 'text/css; charset=utf-8'; '.js' = 'text/javascript; charset=utf-8'
   '.jpg' = 'image/jpeg'; '.jpeg' = 'image/jpeg'; '.png' = 'image/png'; '.svg' = 'image/svg+xml'; '.webp' = 'image/webp'
   '.txt' = 'text/plain; charset=utf-8'; '.mp4' = 'video/mp4'; '.ico' = 'image/x-icon'
+  '.webmanifest' = 'application/manifest+json'
 }
 $headers = [ordered]@{
-  'Content-Security-Policy'           = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src 'none'; manifest-src 'self'; worker-src 'none'"
+  'Content-Security-Policy'           = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src 'none'; manifest-src 'self'; worker-src 'self'"
   'X-Content-Type-Options'            = 'nosniff'
   'X-Frame-Options'                   = 'DENY'
   'Referrer-Policy'                   = 'strict-origin-when-cross-origin'
@@ -34,7 +35,7 @@ try {
     try {
       if ($req.HttpMethod -ne 'GET' -and $req.HttpMethod -ne 'HEAD') { $res.StatusCode = 405; continue }
       $rel = [Uri]::UnescapeDataString($req.Url.AbsolutePath).TrimStart('/')
-      if ($rel -eq '') { $rel = 'index.html' }
+      if ($rel -eq '' -or $rel.EndsWith('/')) { $rel = $rel + 'index.html' }
       $full = [IO.Path]::GetFullPath((Join-Path $root $rel))
       $ext = [IO.Path]::GetExtension($full).ToLower()
       # Path-traversal guard + allow-list of served types + no dotfiles except .well-known
