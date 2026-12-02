@@ -1,8 +1,8 @@
-/* פנוי · service worker — offline app shell.
+﻿/* ׳₪׳ ׳•׳™ ֲ· service worker ג€” offline app shell.
    Caches only same-origin GET responses that succeeded; never caches anything else. */
 'use strict';
 
-var CACHE = 'panui-app-v2';
+var CACHE = 'panui-app-v3';
 var SHELL = [
   './',
   '../vendor/leaflet/leaflet.js',
