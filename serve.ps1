@@ -13,10 +13,10 @@ $mime = @{
   '.html' = 'text/html; charset=utf-8'; '.css' = 'text/css; charset=utf-8'; '.js' = 'text/javascript; charset=utf-8'
   '.jpg' = 'image/jpeg'; '.jpeg' = 'image/jpeg'; '.png' = 'image/png'; '.svg' = 'image/svg+xml'; '.webp' = 'image/webp'
   '.txt' = 'text/plain; charset=utf-8'; '.mp4' = 'video/mp4'; '.ico' = 'image/x-icon'
-  '.webmanifest' = 'application/manifest+json'
+  '.webmanifest' = 'application/manifest+json'; '.json' = 'application/json; charset=utf-8'
 }
 $headers = [ordered]@{
-  'Content-Security-Policy'           = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src 'none'; manifest-src 'self'; worker-src 'self'"
+  'Content-Security-Policy'           = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src 'none'; manifest-src 'self'; worker-src 'self'"
   'X-Content-Type-Options'            = 'nosniff'
   'X-Frame-Options'                   = 'DENY'
   'Referrer-Policy'                   = 'strict-origin-when-cross-origin'

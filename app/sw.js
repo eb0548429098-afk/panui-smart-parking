@@ -2,9 +2,13 @@
    Caches only same-origin GET responses that succeeded; never caches anything else. */
 'use strict';
 
-var CACHE = 'panui-app-v1';
+var CACHE = 'panui-app-v2';
 var SHELL = [
   './',
+  '../vendor/leaflet/leaflet.js',
+  '../vendor/leaflet/leaflet.css',
+  '../assets/js/engine.js',
+  '../data/jerusalem-center.json',
   './index.html',
   './app.css',
   './app.js',

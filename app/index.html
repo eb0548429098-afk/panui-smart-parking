@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; worker-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; worker-src 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>פנוי · האפליקציה</title>
   <meta name="description" content="פנוי – אפליקציה למציאת חניה פנויה ברחוב בזמן אמת (גרסת הדגמה).">
@@ -15,7 +15,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="app.css">
+  <script src="../vendor/leaflet/leaflet.js" defer></script>
+  <script src="../assets/js/engine.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -32,14 +35,24 @@
       <!-- ===== MAP ===== -->
       <section class="view is-active" id="view-map" aria-label="מפה">
         <div class="map-wrap">
-          <svg data-map viewBox="0 0 400 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="מפת הרחובות עם חניות פנויות ותפוסות"></svg>
-          <div class="map-chip"><strong data-free>–</strong> פנויות · <span data-occ>–</span> תפוסה</div>
-          <div class="map-hint" data-hint>הקישו על המפה כדי לבחור יעד 📍</div>
+          <div class="map" data-map dir="ltr" role="application" aria-label="מפת מרכז ירושלים עם חניות פנויות ותפוסות"></div>
+          <div class="map-top">
+            <div class="map-chip"><strong data-near>–</strong> פנויות ליד היעד · <strong data-free>–</strong> ברחבי המרכז</div>
+            <div class="presets" data-presets aria-label="יעדים מהירים">
+              <button type="button" data-lat="31.78219" data-lon="35.21966">כיכר ציון</button>
+              <button type="button" data-lat="31.78516" data-lon="35.21216">שוק מחנה יהודה</button>
+              <button type="button" data-lat="31.78430" data-lon="35.21720">כיכר הדוידקה</button>
+              <button type="button" data-lat="31.78075" data-lon="35.21250">נחלאות</button>
+              <button type="button" data-lat="31.78160" data-lon="35.21720">המלך ג׳ורג׳</button>
+            </div>
+          </div>
+          <div class="map-hint" data-hint>בחרו יעד למעלה, או הקישו על המפה 📍</div>
+          <div class="map-loading" data-loading>טוען את מפת ירושלים…</div>
         </div>
         <div class="sheet" data-sheet>
           <div class="handle" aria-hidden="true"></div>
-          <h2 data-sheet-title>לאן נוסעים?</h2>
-          <p data-sheet-text>היעד מסומן בסיכה. אפשר להקיש על המפה כדי לשנות אותו.</p>
+          <h2 data-sheet-title>לאן נוסעים במרכז ירושלים?</h2>
+          <p data-sheet-text>היעד מסומן בסיכה הלבנה. הרכב שלכם – בנקודה הכחולה.</p>
           <div class="sheet-actions">
             <button class="btn btn--primary" type="button" data-find>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -102,7 +115,8 @@
           </div>
           <div class="group">
             <h2 class="sub">אודות</h2>
-            <p class="muted small">גרסת הדגמה 1.0 · הנתונים במפה מדומים עד שיותקנו חיישנים אמיתיים. שום מידע אישי לא נשלח לשרת – ההגדרות נשמרות רק במכשיר שלכם.</p>
+            <p class="muted small">גרסת הדגמה 1.1 · מפת הרחובות של מרכז ירושלים אמיתית (OpenStreetMap), אבל מקומות החניה ומצבם מדומים עד שיותקנו חיישנים. שום מידע אישי לא נשלח לשרת – ההגדרות נשמרות רק במכשיר שלכם.</p>
+            <p class="muted small">נתוני מפה ואריחי מפה: © תורמי OpenStreetMap (רישיון ODbL).</p>
             <a class="btn btn--ghost btn--block" href="../index.html">לאתר הפרויקט ←</a>
             <button class="btn btn--ghost btn--block" type="button" data-reset>מחק את כל הנתונים מהמכשיר</button>
           </div>

@@ -3,14 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; worker-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; worker-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>האפליקציה · פנוי</title>
-  <meta name="description" content="סימולציה חיה של אפליקציית פנוי: מפה עם חניות פנויות ותפוסות בזמן אמת, ניווט לחניה הקרובה, סינון לחניות נכים וטעינה.">
+  <meta name="description" content="הדגמה חיה של אפליקציית פנוי על מפת מרכז ירושלים: חניות פנויות ותפוסות ברחובות אמיתיים, ניווט לחניה הקרובה, סינון לחניות נכים וטעינה.">
   <meta name="theme-color" content="#0b0f14">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script src="assets/js/engine.js" defer></script>
   <script src="assets/js/demo.js" defer></script>
 </head>
 <body data-page="app">
@@ -51,23 +54,33 @@
     <section class="section" aria-labelledby="demo-title">
       <div class="container">
         <div class="reveal">
-          <span class="eyebrow">סימולציה חיה</span>
-          <h2 id="demo-title">נסו בעצמכם</h2>
-          <p class="lead">רבע עירוני דמיוני עם 4 רחובות. החניות מתפנות ונתפסות כל הזמן – בדיוק כמו בעיר אמיתית. לחצו על "מצא לי חניה" או על כל חניה במפה.</p>
+          <span class="eyebrow">הדגמה חיה · מרכז ירושלים</span>
+          <h2 id="demo-title">נסו בעצמכם – על רחובות אמיתיים</h2>
+          <p class="lead">המפה והרחובות אמיתיים: המלך ג׳ורג׳, הלל, אגריפס, בצלאל, שטראוס, הנביאים ועוד. מקומות החניה ומצבם מדומים, כאילו כבר הותקנו חיישנים בכל המרכז. בחרו יעד, לחצו "מצא לי חניה" ו"נווט", ועקבו אחרי הרכב שנוסע לחניה לפי כיווני התנועה של הרחובות.</p>
         </div>
 
         <div class="demo reveal" data-demo>
           <div class="demo__panel">
             <div>
-              <div class="muted small">חניות פנויות עכשיו ברבע</div>
-              <div class="counter-big" data-free-count aria-live="polite">–</div>
-              <div class="muted small">תפוסה: <span data-occupancy>–</span></div>
+              <div class="muted small">חניות פנויות ברדיוס 250 מ׳ מהיעד</div>
+              <div class="counter-big" data-near-count aria-live="polite">–</div>
+              <div class="muted small"><span data-free-count>–</span> פנויות מתוך <span data-total-count>–</span> חיישנים במרכז העיר</div>
+            </div>
+            <div class="dest-chips" data-presets aria-label="בחירת יעד">
+              <button type="button" class="is-on" data-lat="31.78219" data-lon="35.21966">כיכר ציון</button>
+              <button type="button" data-lat="31.78516" data-lon="35.21216">שוק מחנה יהודה</button>
+              <button type="button" data-lat="31.78430" data-lon="35.21720">כיכר הדוידקה</button>
+              <button type="button" data-lat="31.78075" data-lon="35.21250">נחלאות</button>
             </div>
             <button class="btn btn--primary" type="button" data-find>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
               מצא לי חניה ליד היעד
             </button>
-            <div class="result-box" data-result aria-live="polite">היעד שלך מסומן בסיכה הלבנה. הרכב שלך – בנקודה הכחולה.</div>
+            <button class="btn btn--ghost" type="button" data-go hidden>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>
+              נווט לחניה
+            </button>
+            <div class="result-box" data-result aria-live="polite">היעד מסומן בסיכה הלבנה (כיכר ציון). הרכב שלכם – בנקודה הכחולה. אפשר גם להקיש על המפה כדי לבחור יעד אחר.</div>
             <div class="toggle-row">
               <span id="lbl-ev">רק עם עמדת טעינה לרכב חשמלי</span>
               <span class="switch"><input type="checkbox" data-filter="ev" aria-labelledby="lbl-ev"><span class="track"></span></span>
@@ -85,17 +98,18 @@
               <ul class="small muted" data-log aria-live="off"></ul>
             </div>
           </div>
-          <div class="demo__map">
+          <div class="demo__map demo__map--real">
             <div class="demo__legend" aria-hidden="true">
               <span class="chip"><span class="dot dot--free"></span>פנוי</span>
               <span class="chip"><span class="dot dot--taken"></span>תפוס</span>
-              <span class="chip"><span class="dot dot--accent"></span>טעינה</span>
-              <span class="chip"><span class="dot dot--acc"></span>נכים</span>
+              <span class="chip"><span class="dot dot--white"></span>החניה שנבחרה</span>
+              <span class="chip"><span class="dot dot--accent"></span>הרכב שלכם</span>
             </div>
-            <svg data-map viewBox="0 0 800 520" role="img" aria-label="מפת רבע עירוני עם מקומות חניה פנויים ותפוסים"></svg>
+            <div class="leaflet-host" data-map dir="ltr" role="application" aria-label="מפת מרכז ירושלים עם מקומות חניה פנויים ותפוסים"></div>
+            <div class="map-loading" data-loading>טוען את מפת ירושלים…</div>
           </div>
         </div>
-        <p class="note reveal small">זו סימולציה בדפדפן בלבד – הנתונים אקראיים ולא מגיעים מחיישנים אמיתיים. המטרה: להמחיש את חוויית המשתמש לפני בניית אב־טיפוס.</p>
+        <p class="note reveal small">רחובות וכיווני התנועה – מ־OpenStreetMap (נתונים אמיתיים). מקומות החניה, הפנויים והתפוסים – סימולציה בדפדפן, כי החיישנים עוד לא קיימים. הקטינו את המפה כדי לראות את כל המרכז; החניות מוצגות מזום 16 ומעלה.</p>
       </div>
     </section>
 

@@ -13,7 +13,7 @@ ServerSignature Off
 RewriteRule "(^|/)\.(?!well-known/)" - [F]
 
 # Block source/config files that are not part of the site
-<FilesMatch "\.(ps1|md|toml|json|config|bak|log|sh|ini)$">
+<FilesMatch "(\.(ps1|md|toml|config|bak|log|sh|ini)|^vercel\.json)$">
   Require all denied
 </FilesMatch>
 
@@ -23,7 +23,7 @@ RewriteRule "(^|/)\.(?!well-known/)" - [F]
 </LimitExcept>
 
 <IfModule mod_headers.c>
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; frame-src 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests"
   Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
@@ -31,7 +31,6 @@ RewriteRule "(^|/)\.(?!well-known/)" - [F]
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), magnetometer=(), gyroscope=(), accelerometer=(), browsing-topics=()"
   Header always set Cross-Origin-Opener-Policy "same-origin"
   Header always set Cross-Origin-Resource-Policy "same-origin"
-  Header always set Cross-Origin-Embedder-Policy "require-corp"
   Header always set X-Permitted-Cross-Domain-Policies "none"
   Header always unset X-Powered-By
   Header unset Server

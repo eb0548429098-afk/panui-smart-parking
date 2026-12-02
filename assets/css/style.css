@@ -79,7 +79,7 @@ code, pre { font-family: var(--mono); direction: ltr; }
 
 /* ---------- Header / Nav ---------- */
 .site-header {
-  position: sticky; top: 0; z-index: 100;
+  position: sticky; top: 0; z-index: 1100;
   background: rgba(11, 15, 20, .78);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(38, 50, 68, .6);
@@ -290,6 +290,31 @@ tr.is-ours td { background: rgba(34, 209, 122, .07); }
 .demo__map { background: #121924; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; position: relative; display: flex; align-items: center; }
 .demo__map svg { width: 100%; height: auto; display: block; }
 .dot--acc { background: transparent; border: 2px solid #fff; }
+.dot--white { background: #fff; box-shadow: 0 0 8px #fff; }
+
+/* Real Jerusalem map (Leaflet) */
+.demo__map--real { display: flex; flex-direction: column; align-items: stretch; min-height: 560px; }
+.demo__map--real .demo__legend { z-index: 500; }
+.leaflet-host { flex: 1; min-height: 560px; position: relative; background: #0d1117; }
+@media (max-width: 980px) { .leaflet-host { min-height: 440px; } .demo__map--real { min-height: 0; } }
+.map-loading { position: absolute; inset: 0; z-index: 600; display: grid; place-items: center; background: #0d1117; color: var(--muted); font-weight: 600; text-align: center; padding: 1rem; }
+.map-loading.is-error { color: var(--taken); }
+.map-loading[hidden], .btn[hidden] { display: none; }
+.dest-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.dest-chips button { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: .4rem .8rem; font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; }
+.dest-chips button.is-on { background: var(--free); color: #04140b; border-color: var(--free); }
+.leaflet-container { background: #0d1117; font-family: var(--font); }
+.leaflet-control-attribution { background: rgba(11, 15, 20, .75) !important; color: #8a97a8 !important; font-size: 10px !important; }
+.leaflet-control-attribution a { color: #b5c3d3 !important; }
+.leaflet-bar a { background: #151c26 !important; color: var(--text) !important; border-bottom-color: var(--line) !important; }
+.leaflet-touch .leaflet-bar { border: 1px solid var(--line) !important; }
+.pn-tiles { filter: invert(1) hue-rotate(180deg) brightness(.82) contrast(.92) saturate(.6); }
+.pn-pin { position: relative; }
+.pn-pin::before { content: ""; position: absolute; left: 2px; top: 0; width: 24px; height: 24px; background: #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 4px 12px rgba(0, 0, 0, .5); }
+.pn-pin::after { content: ""; position: absolute; left: 9px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: #0b0f14; }
+.pn-route { animation: dashR 1s linear infinite; }
+.pn-car { filter: drop-shadow(0 0 6px rgba(76, 195, 255, .9)); }
+@keyframes dashR { to { stroke-dashoffset: -19; } }
 @media (max-width: 980px) {
   .demo__map { order: -1; flex-direction: column; align-items: stretch; }
   .demo__map .demo__legend { position: static; padding: 10px 10px 0; }
