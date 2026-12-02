@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="he" dir="rtl" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; worker-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>הטכנולוגיה · פנוי</title>
+  <meta name="description" content="איך בנוי חיישן החניה של פנוי: מצלמה, שבב AI, חיישן מגנטי, תקשורת LoRaWAN/NB-IoT, ארכיטקטורת ענן ופרטיות מובנית.">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body data-page="technology">
+  <a class="skip-link" href="#main">דלג לתוכן הראשי</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="ניווט ראשי">
+      <a class="brand" href="index.html" aria-label="פנוי – דף הבית">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#22d17a"/><path d="M14 30V10h7.5a6.5 6.5 0 0 1 0 13H14" fill="none" stroke="#04140b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="29" r="4" fill="#04140b"/></svg>
+        <span>פנוי<small>PANUI · SMART PARKING</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="פתח תפריט"><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">בית</a></li>
+        <li><a href="technology.html" aria-current="page">הטכנולוגיה</a></li>
+        <li><a href="app.html">האפליקציה</a></li>
+        <li><a href="plan.html">תוכנית וקשר</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="page-hero__bg"><img src="assets/img/aerial.jpg" alt="" width="1280" height="720"></div>
+      <div class="container">
+        <span class="eyebrow">הטכנולוגיה</span>
+        <h1 id="page-title">מה קורה מתחת לרכב שלך</h1>
+        <p class="lead">פירוק מלא של המערכת: מהחיישן שבתוך האספלט, דרך הרשת והענן, ועד הנקודה הירוקה על המפה. כולל ההחלטות ההנדסיות, החלופות והאתגרים שעוד צריך לפתור.</p>
+      </div>
+    </section>
+
+    <!-- ===== ANATOMY ===== -->
+    <section class="section" aria-labelledby="anatomy-title">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">אנטומיה של חיישן</span>
+          <h2 id="anatomy-title">חמישה רכיבים בתוך דיסקית אחת</h2>
+          <p class="lead">לחצו על המספרים בתמונה כדי לראות כל רכיב.</p>
+        </div>
+        <div class="split">
+          <div class="anatomy reveal" data-anatomy>
+            <img src="assets/img/exploded.jpg" alt="תצוגה מפורקת של חיישן החניה: מעטפת, מודול מצלמה, לוח אלקטרוני עם שבב ואנטנה, וסוללה" width="1024" height="1024" loading="lazy">
+            <button class="hotspot hs-1" type="button" data-target="0" aria-label="רכיב 1: מעטפת">1</button>
+            <button class="hotspot hs-2" type="button" data-target="1" aria-label="רכיב 2: מצלמה">2</button>
+            <button class="hotspot hs-3" type="button" data-target="2" aria-label="רכיב 3: שבב">3</button>
+            <button class="hotspot hs-4" type="button" data-target="3" aria-label="רכיב 4: תקשורת">4</button>
+            <button class="hotspot hs-5" type="button" data-target="4" aria-label="רכיב 5: סוללה">5</button>
+          </div>
+          <ol class="anatomy-list reveal" data-anatomy-list>
+            <li><strong>1 · מעטפת IP68 עמידה לדריסה</strong><span>פוליקרבונט / ניילון מחוזק בסיבי זכוכית, אטומה למים ולאבק, עם חלון ספיר עמיד לשריטות מעל העדשה. צריכה לעמוד במשקל רכב (וגם משאית שעולה בטעות).</span></li>
+            <li><strong>2 · מודול מצלמה זעיר</strong><span>חיישן תמונה ברזולוציה נמוכה (למשל 320×240, גווני אפור) עם עדשה רחבה הפונה למעלה. רזולוציה נמוכה בכוונה – מספיקה לזהות "תחתית רכב" ולא מספיקה לזהות אנשים.</span></li>
+            <li><strong>3 · מיקרו־בקר עם AI (Edge)</strong><span>שבב חסכוני כמו ESP32‑S3 / STM32 / nRF עם מודל TinyML קטן שמסווג פנוי/תפוס. מגנטומטר נוסף על הלוח מזהה את גוש המתכת של הרכב – שני חיישנים שמאמתים זה את זה.</span></li>
+            <li><strong>4 · רדיו IoT ארוך טווח</strong><span>LoRaWAN (רשת עירונית עם שערים על עמודי תאורה) או NB‑IoT/LTE‑M (רשת סלולרית). שולח הודעה של כ־10 בתים רק כשהמצב משתנה, מוצפנת AES‑128.</span></li>
+            <li><strong>5 · סוללה ל־5+ שנים</strong><span>סוללת ליתיום־תיוניל כלוריד (Li‑SOCl₂) עמידה בחום. המכשיר "ישן" רוב הזמן ומתעורר לבדיקה מהירה; המגנטומטר מעיר את המצלמה רק כשנראה שינוי.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PIPELINE ===== -->
+    <section class="section section--alt" aria-labelledby="pipe-title">
+      <div class="container">
+        <div class="center reveal">
+          <span class="eyebrow">זרימת הנתונים</span>
+          <h2 id="pipe-title">מסע של הודעה אחת: "החניה התפנתה"</h2>
+          <p class="lead">האנימציה מראה את המסלול שהודעה עוברת. יעד זמן כולל: פחות משנייה מהחיישן ועד המסך (בלי זמן ההחלטה של החיישן עצמו).</p>
+        </div>
+        <div class="pipeline reveal" data-pipeline>
+          <div class="pipe-node"><span class="tag">EDGE · ~200ms</span><h3>חיישן</h3><p>מגנטומטר מזהה שינוי, מצלמה מאשרת, מודל מחליט "פנוי".</p></div>
+          <div class="pipe-node"><span class="tag">LoRaWAN · AES-128</span><h3>שער רחוב</h3><p>Gateway על עמוד תאורה קולט הודעות מאות חיישנים ברדיוס של עד כמה ק"מ.</p></div>
+          <div class="pipe-node"><span class="tag">MQTT / TLS 1.3</span><h3>קליטה בענן</h3><p>שרת רשת (Network Server) מאמת את המכשיר ומעביר לתור הודעות.</p></div>
+          <div class="pipe-node"><span class="tag">Redis + PostGIS</span><h3>מצב העיר</h3><p>טבלת "מצב חניות" מתעדכנת; היסטוריה נשמרת לחיזוי ותכנון.</p></div>
+          <div class="pipe-node"><span class="tag">WebSocket · Push</span><h3>אפליקציה</h3><p>כל המשתמשים באזור מקבלים עדכון בזמן אמת, והנקודה הופכת לירוקה.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MESSAGE FORMAT + PRIVACY ===== -->
+    <section class="section" aria-labelledby="privacy-title">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">פרטיות מובנית (Privacy by Design)</span>
+          <h2 id="privacy-title">מצלמה ברחוב – בלי לצלם אף אחד</h2>
+          <p class="lead">הפחד הטבעי ממצלמות ברחוב הוא סיבה מספיקה להפיל פרויקט. לכן הארכיטקטורה בנויה כך שתמונה לעולם לא יוצאת מהחיישן.</p>
+          <ul class="list-check">
+            <li>העיבוד מתבצע על השבב; התמונה נמחקת מהזיכרון מיד אחרי ההחלטה.</li>
+            <li>המצלמה פונה למעלה, ברזולוציה נמוכה מכדי לזהות פנים או לוחית רישוי.</li>
+            <li>להודעה אין שדה לתמונה בכלל – רק מזהה חניה, סטטוס, סוללה ואות.</li>
+            <li>האפליקציה לא דורשת הרשמה כדי לראות חניות; מיקום המשתמש לא נשמר בשרת.</li>
+            <li>עמידה ב־GDPR ובחוק הגנת הפרטיות (כולל תיקון 13) – לבדיקה מול יועץ משפטי.</li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <p class="muted small">דוגמה: כל מה שהחיישן שולח (מפוענח מבינארי ל־JSON לקריאות)</p>
+<pre class="code"><code><span class="c">// uplink payload — ~10 bytes over LoRaWAN</span>
+{
+  <span class="k">"spot_id"</span>: <span class="s">"TLV-DIZ-0142"</span>,
+  <span class="k">"status"</span>:  <span class="s">"free"</span>,        <span class="c">// free | taken | fault</span>
+  <span class="k">"conf"</span>:    <span class="n">0.97</span>,          <span class="c">// model confidence</span>
+  <span class="k">"mag_ok"</span>:  <span class="n">true</span>,          <span class="c">// magnetometer agrees</span>
+  <span class="k">"batt"</span>:    <span class="n">3.58</span>,          <span class="c">// volts</span>
+  <span class="k">"lens"</span>:    <span class="s">"clear"</span>,       <span class="c">// clear | dirty | blocked</span>
+  <span class="k">"fcnt"</span>:    <span class="n">48213</span>          <span class="c">// frame counter (anti-replay)</span>
+}
+<span class="c">// no image field. ever.</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPARISON ===== -->
+    <section class="section section--alt" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">החלופות</span>
+          <h2 id="compare-title">למה דווקא מצלמה בתחתית החניה?</h2>
+          <p class="lead">יש כמה דרכים לדעת אם חניה תפוסה. השוואה כנה – כולל המקומות שבהם הפתרון שלנו פחות טוב.</p>
+        </div>
+        <div class="table-wrap reveal">
+          <table>
+            <caption class="hp-field">השוואת שיטות זיהוי חניה</caption>
+            <thead>
+              <tr><th scope="col">שיטה</th><th scope="col">דיוק</th><th scope="col">עלות לחניה</th><th scope="col">פרטיות</th><th scope="col">חסרונות עיקריים</th></tr>
+            </thead>
+            <tbody>
+              <tr class="is-ours">
+                <td><strong>מצלמה + מגנטומטר בחניה (פנוי)</strong></td>
+                <td><span class="rating" aria-label="5 מתוך 5">●●●●●</span></td>
+                <td>בינונית</td>
+                <td>גבוהה מאוד – עיבוד מקומי</td>
+                <td>עדשה מתלכלכת, חפירה באספלט, החלפת סוללות</td>
+              </tr>
+              <tr>
+                <td>מגנטומטר בלבד</td>
+                <td><span class="rating" aria-label="3 מתוך 5">●●●<span class="off">●●</span></span></td>
+                <td>נמוכה</td>
+                <td>גבוהה מאוד</td>
+                <td>התרעות שווא מרכבים בנתיב הסמוך, קשה עם אופנועים</td>
+              </tr>
+              <tr>
+                <td>אולטרסוני / מכ"ם בחניה</td>
+                <td><span class="rating" aria-label="4 מתוך 5">●●●●<span class="off">●</span></span></td>
+                <td>בינונית</td>
+                <td>גבוהה מאוד</td>
+                <td>רגיש ללכלוך ומים, צריכת חשמל גבוהה יותר</td>
+              </tr>
+              <tr>
+                <td>מצלמה על עמוד (מכסה 10–30 חניות)</td>
+                <td><span class="rating" aria-label="4 מתוך 5">●●●●<span class="off">●</span></span></td>
+                <td>נמוכה לחניה</td>
+                <td>בעייתית – מצלמה רואה את הרחוב</td>
+                <td>הסתרות ע"י משאיות ועצים, חשש ציבורי ממעקב</td>
+              </tr>
+              <tr>
+                <td>Crowdsourcing מטלפונים</td>
+                <td><span class="rating" aria-label="2 מתוך 5">●●<span class="off">●●●</span></span></td>
+                <td>אפסית</td>
+                <td>בינונית</td>
+                <td>תלוי בכמות משתמשים, נתונים לא מדויקים ומאוחרים</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note reveal">💡 תובנה: אפשר להתחיל בפיילוט <strong>היברידי</strong> – חיישני חניה ברחוב הראשי (שם הדיוק קריטי) ומצלמות עמוד או Crowdsourcing ברחובות הצדדיים, ולהשוות דיוק מול עלות בנתונים אמיתיים.</p>
+      </div>
+    </section>
+
+    <!-- ===== CHALLENGES ===== -->
+    <section class="section" aria-labelledby="challenge-title">
+      <div class="container">
+        <div class="center reveal">
+          <span class="eyebrow">האתגרים ההנדסיים</span>
+          <h2 id="challenge-title">מה עלול להשתבש – ואיך מתכוננים</h2>
+        </div>
+        <div class="grid grid-3 reveal">
+          <div class="card">
+            <div class="icon icon--warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg></div>
+            <h3>לכלוך, גשם ועלים</h3>
+            <p class="muted">חלון ספיר הידרופובי, צורת כיפה שמנקזת מים, זיהוי עצמי של "עדשה חסומה" ומעבר אוטומטי למגנטומטר בלבד.</p>
+          </div>
+          <div class="card">
+            <div class="icon icon--warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="4" width="10" height="17" rx="2"/><path d="M10 2h4M10 10h4"/></svg></div>
+            <h3>חיי סוללה</h3>
+            <p class="muted">המגנטומטר צורך מיקרו־אמפרים ומעיר את המצלמה רק כשיש שינוי. שידור רק בשינוי מצב + "דופק" פעם בשעה.</p>
+          </div>
+          <div class="card">
+            <div class="icon icon--warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg></div>
+            <h3>ונדליזם וגניבה</h3>
+            <p class="muted">התקנה שקועה עם בורגי אבטחה, חיישן תאוצה שמדווח על עקירה, וזיהוי מכשיר שנעלם מהרשת.</p>
+          </div>
+          <div class="card">
+            <div class="icon icon--warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11"/></svg></div>
+            <h3>התקנה ותחזוקה</h3>
+            <p class="muted">קידוח ליבה של כ־10 ס"מ ודבק אפוקסי – כ־15 דקות לחניה. תיאום עם העירייה על עבודות ריבוד כביש.</p>
+          </div>
+          <div class="card">
+            <div class="icon icon--warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg></div>
+            <h3>חניה ללא סימון</h3>
+            <p class="muted">ברחובות בלי מקומות מסומנים – רכבים לא עומדים בדיוק מעל החיישן. פתרון: חיישן כל ~2.5 מ' ואלגוריתם שמחבר אותם ל"מקטעים".</p>
+          </div>
+          <div class="card">
+            <div class="icon icon--warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></div>
+            <h3>"זה כבר נתפס"</h3>
+            <p class="muted">כמה נהגים נוסעים לאותה חניה. פתרון: פיזור חכם – האפליקציה מפנה נהגים שונים לחניות שונות, ומציגה הסתברות.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== IOT SECURITY ===== -->
+    <section class="section section--alt" aria-labelledby="sec-title">
+      <div class="container split split--rev">
+        <div class="reveal">
+          <span class="eyebrow">אבטחת המערכת</span>
+          <h2 id="sec-title">אלפי מכשירים ברחוב = משטח תקיפה גדול</h2>
+          <p class="lead">מערכת שמשפיעה על תנועה בעיר חייבת להיות מאובטחת מהיום הראשון, לא כתוספת.</p>
+          <ul class="list-check">
+            <li><strong>זהות לכל חיישן:</strong> מפתח ייחודי בשבב מאובטח (Secure Element), לא מפתח משותף.</li>
+            <li><strong>הצפנה מקצה לקצה:</strong> AES‑128 ברדיו, TLS 1.3 מהשער לענן, מונה הודעות נגד שידור חוזר (Replay).</li>
+            <li><strong>עדכוני קושחה חתומים:</strong> Secure Boot + עדכון OTA שרק קושחה חתומה דיגיטלית מותקנת.</li>
+            <li><strong>זיהוי חריגות:</strong> חיישן שמדווח 100 שינויים בדקה או מיקום לא הגיוני – מסומן ומבודד.</li>
+            <li><strong>API מוגן:</strong> OAuth 2.0, הגבלת קצב (Rate limiting), WAF, והפרדת הרשאות בין עירייה לציבור.</li>
+          </ul>
+        </div>
+        <figure class="media-frame reveal">
+          <img src="assets/img/city.jpg" alt="קו רקיע של עיר חכמה בלילה עם קווי נתונים זוהרים המחברים מקומות חניה" width="1280" height="720" loading="lazy">
+          <figcaption>רשת מבוזרת של אלפי חיישנים – כל אחד עם זהות מוצפנת משלו</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="callout reveal">
+          <h2>ראיתם איך זה עובד מתחת. עכשיו תראו מעל.</h2>
+          <p class="lead">סימולציה חיה של האפליקציה – עם חניות שמתפנות ונתפסות בזמן אמת.</p>
+          <a class="btn btn--primary" href="app.html">לדמו של האפליקציה ←</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="פנוי – דף הבית">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#22d17a"/><path d="M14 30V10h7.5a6.5 6.5 0 0 1 0 13H14" fill="none" stroke="#04140b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="29" r="4" fill="#04140b"/></svg>
+            <span>פנוי</span>
+          </a>
+          <p>מערכת חיישנים ואפליקציה לאיתור חניה פנויה ברחוב, בזמן אמת. פרויקט בשלב רעיון.</p>
+        </div>
+        <div>
+          <h4>עמודים</h4>
+          <ul>
+            <li><a href="index.html">בית</a></li>
+            <li><a href="technology.html">הטכנולוגיה</a></li>
+            <li><a href="app.html">האפליקציה</a></li>
+            <li><a href="plan.html">תוכנית וקשר</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>פרויקט</h4>
+          <ul>
+            <li><a href="plan.html#roadmap">מפת דרכים</a></li>
+            <li><a href="plan.html#faq">שאלות נפוצות</a></li>
+            <li><a href="plan.html#contact">יצירת קשר</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> פנוי · כל הזכויות שמורות</span>
+        <span>התמונות באתר הן הדמיות שנוצרו בבינה מלאכותית (Magnific)</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

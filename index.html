@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="he" dir="rtl" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; worker-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>פנוי · חניה פנויה בזמן אמת</title>
+  <meta name="description" content="פנוי – מערכת חיישני מצלמה בתחתית כל חניה ברחוב, שמדווחת בזמן אמת לאפליקציה היכן יש חניה פנויה במרכזי ערים עמוסים.">
+  <meta name="theme-color" content="#0b0f14">
+  <meta property="og:title" content="פנוי · חניה פנויה בזמן אמת">
+  <meta property="og:description" content="חיישן קטן בכל חניה. אפליקציה אחת שיודעת איפה פנוי.">
+  <meta property="og:image" content="assets/img/hero.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">דלג לתוכן הראשי</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="ניווט ראשי">
+      <a class="brand" href="index.html" aria-label="פנוי – דף הבית">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#22d17a"/><path d="M14 30V10h7.5a6.5 6.5 0 0 1 0 13H14" fill="none" stroke="#04140b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="29" r="4" fill="#04140b"/></svg>
+        <span>פנוי<small>PANUI · SMART PARKING</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="פתח תפריט"><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" aria-current="page">בית</a></li>
+        <li><a href="technology.html">הטכנולוגיה</a></li>
+        <li><a href="app.html">האפליקציה</a></li>
+        <li><a href="plan.html">תוכנית וקשר</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===== HERO ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <img src="assets/img/hero.jpg" alt="רחוב עירוני בשעת דמדומים, חניות פנויות מוארות בירוק" width="1280" height="720" fetchpriority="high">
+      </div>
+      <div class="hero__scan" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero__content">
+          <span class="eyebrow">פרויקט בשלב רעיון · 2026</span>
+          <h1 id="hero-title">החניה הפנויה <span class="glow">כבר מחכה לך.</span><br>רק צריך לדעת איפה.</h1>
+          <p class="lead">חיישן מצלמה זעיר בתחתית כל מקום חניה ברחוב מזהה אם יש מעליו רכב – ומדווח באותה שנייה לאפליקציה. בלי סיבובים, בלי ניחושים, בלי עוד 20 דקות של "אולי ברחוב הבא".</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="app.html">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              נסו את הדמו החי
+            </a>
+            <a class="btn btn--ghost" href="technology.html">איך זה עובד?</a>
+          </div>
+          <div class="hero__badges" aria-label="סטטוס חי לדוגמה">
+            <span class="chip"><span class="dot dot--free dot--pulse"></span><span data-live-free>12</span> חניות פנויות סביבך</span>
+            <span class="chip"><span class="dot dot--taken"></span>עדכון כל 5 שניות</span>
+            <span class="chip"><span class="dot dot--accent"></span>פרטיות מלאה – בלי תמונות לענן</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROBLEM ===== -->
+    <section class="section" aria-labelledby="problem-title">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">הבעיה</span>
+          <h2 id="problem-title">חלק גדול מהפקק במרכז העיר הוא… אנשים שמחפשים חניה</h2>
+          <p class="lead">במרכזי ערים צפופים, נהגים מסתובבים שוב ושוב סביב אותו בלוק בתקווה שמישהו ייצא. זה מבזבז זמן ודלק, מגביר זיהום אוויר ורעש, ויוצר פקקים גם למי שבכלל לא מחפש חניה.</p>
+          <ul class="list-check">
+            <li>הנהג לא יודע אם יש חניה פנויה עד שהוא עובר לידה.</li>
+            <li>שלטי "חניון מלא/פנוי" קיימים רק לחניונים סגורים – לא לחניה ברחוב.</li>
+            <li>אפליקציות ניווט יודעות איפה הפקק, אבל לא איפה המקום הפנוי.</li>
+          </ul>
+        </div>
+        <figure class="media-frame reveal">
+          <img src="assets/img/traffic.jpg" alt="פקק תנועה כבד במרכז עיר בשקיעה, כל מקומות החניה בצד הדרך תפוסים" width="1280" height="720" loading="lazy">
+          <figcaption>כל מקום חניה תפוס – ועוד רכבים מסתובבים בחיפוש</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section class="section section--alt" aria-labelledby="stats-title">
+      <div class="container">
+        <div class="center reveal">
+          <span class="eyebrow">המספרים</span>
+          <h2 id="stats-title">כמה זה עולה לנו?</h2>
+          <p class="lead">נתונים ממחקרי תחבורה בעולם על "שיטוט לחיפוש חניה" (Cruising for parking)</p>
+        </div>
+        <div class="stats reveal" data-counters>
+          <div class="stat"><span class="stat__num stat__num--taken" data-count="30" data-suffix="%">0</span><div class="stat__label">בממוצע מהתנועה במרכזי ערים עמוסים בחלק מהמחקרים – רכבים שמחפשים חניה</div></div>
+          <div class="stat"><span class="stat__num stat__num--taken" data-count="8" data-prefix="~" data-suffix=" דק׳">0</span><div class="stat__label">זמן חיפוש ממוצע משוער לחניה ברחוב במרכז עיר בשעות עומס</div></div>
+          <div class="stat"><span class="stat__num" data-count="1" data-suffix=" שנ׳">0</span><div class="stat__label">היעד שלנו: זמן מהרגע שהרכב יוצא ועד שהחניה מופיעה כפנויה באפליקציה</div></div>
+          <div class="stat"><span class="stat__num" data-count="0" data-suffix=" תמונות">0</span><div class="stat__label">שנשלחות לענן. העיבוד נעשה בתוך החיישן – רק "פנוי/תפוס" יוצא החוצה</div></div>
+        </div>
+        <p class="source-note center">מקורות להעמקה: Donald Shoup, "Cruising for Parking" (Transport Policy, 2006) – ממוצע של כ־30% בסקירת מחקרים, בטווח רחב בין ערים; דוחות INRIX על זמן חיפוש חניה. הנתונים מוצגים כהמחשה ויש לאמת אותם לעיר היעד בשלב המחקר.</p>
+      </div>
+    </section>
+
+    <!-- ===== SOLUTION ===== -->
+    <section class="section" aria-labelledby="solution-title">
+      <div class="container split split--rev">
+        <div class="reveal">
+          <span class="eyebrow">הפתרון</span>
+          <h2 id="solution-title">חיישן אחד. מקום חניה אחד. אמת אחת.</h2>
+          <p class="lead">יחידה עגולה וקשיחה בגודל של כף יד מותקנת בתוך האספלט במרכז כל מקום חניה. מצלמה קטנה מביטה למעלה: אם היא רואה תחתית של רכב – החניה תפוסה. אם היא רואה שמיים – פנוי.</p>
+          <div class="grid grid-2">
+            <div class="card">
+              <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M3 12a9 9 0 0 1 18 0 9 9 0 0 1-18 0z"/></svg></div>
+              <h3>זיהוי בתוך החיישן</h3>
+              <p class="muted">מודל AI זעיר (TinyML) רץ על השבב עצמו ומחליט: פנוי או תפוס.</p>
+            </div>
+            <div class="card">
+              <div class="icon icon--accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0M12 19h.01"/></svg></div>
+              <h3>תקשורת חסכונית</h3>
+              <p class="muted">רשת IoT ארוכת טווח (LoRaWAN / NB-IoT) – הודעה של כמה בתים בלבד.</p>
+            </div>
+          </div>
+        </div>
+        <figure class="media-frame reveal">
+          <img src="assets/img/sensor.jpg" alt="חיישן עגול עם עדשת מצלמה קטנה מותקן באספלט ליד קו חניה לבן" width="1152" height="864" loading="lazy">
+          <figcaption>הדמיה: חיישן פנוי מותקן בתוך מקום החניה</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== HOW (STEPS) ===== -->
+    <section class="section section--alt" aria-labelledby="how-title">
+      <div class="container">
+        <div class="center reveal">
+          <span class="eyebrow">ארבעה צעדים</span>
+          <h2 id="how-title">מהאספלט לטלפון שלך – בפחות משנייה</h2>
+        </div>
+        <ol class="steps reveal" role="list">
+          <li class="step"><h3>מזהים</h3><p class="muted">המצלמה מצלמת תמונה ברזולוציה נמוכה כל כמה שניות, וחיישן מגנטי מאשר את הזיהוי.</p></li>
+          <li class="step"><h3>מחליטים</h3><p class="muted">השבב מריץ מודל קטן ומחליט "תפוס" או "פנוי". התמונה נמחקת מיד.</p></li>
+          <li class="step"><h3>משדרים</h3><p class="muted">רק כשהמצב משתנה – נשלחת הודעה מוצפנת לשער (Gateway) על עמוד תאורה קרוב.</p></li>
+          <li class="step"><h3>מנווטים</h3><p class="muted">השרת מעדכן את המפה באפליקציה ומנווט אותך לחניה הפנויה הקרובה.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== AERIAL ===== -->
+    <section class="section" aria-labelledby="aerial-title">
+      <div class="container split">
+        <figure class="media-frame reveal">
+          <img src="assets/img/aerial.jpg" alt="מבט רחפן על רחוב עם מקומות חניה, פנויים מסומנים בירוק ותפוסים באדום" width="1280" height="720" loading="lazy">
+          <figcaption>כך העירייה רואה את הרחוב: כל מקום חניה בזמן אמת</figcaption>
+        </figure>
+        <div class="reveal">
+          <span class="eyebrow">לא רק לנהגים</span>
+          <h2 id="aerial-title">שכבת נתונים חדשה לעיר</h2>
+          <p class="lead">אותם חיישנים נותנים לעירייה תמונה מדויקת של תפוסת החניה – רחוב אחר רחוב, שעה אחר שעה.</p>
+          <ul class="list-check">
+            <li>תכנון תחבורה ותמחור חניה לפי ביקוש אמיתי.</li>
+            <li>ניהול חניות נכים, פריקה וטעינה וטעינת רכבים חשמליים.</li>
+            <li>פחות רכבים משוטטים = פחות פקקים ופחות פליטות.</li>
+          </ul>
+          <a class="btn btn--ghost" href="plan.html">למודל העסקי ←</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="callout callout--img reveal">
+          <img src="assets/img/city.jpg" alt="" width="1280" height="720" loading="lazy">
+          <span class="eyebrow">בואו נבנה את זה ביחד</span>
+          <h2 id="cta-title">מחפשים שותפים, עירייה לפיילוט ואנשי חומרה</h2>
+          <p class="lead">הרעיון בשלב מוקדם – וזה בדיוק הזמן להצטרף, לאתגר ולשפר אותו.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="plan.html#contact">צרו קשר</a>
+            <a class="btn btn--ghost" href="plan.html#roadmap">מפת הדרכים</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="פנוי – דף הבית">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#22d17a"/><path d="M14 30V10h7.5a6.5 6.5 0 0 1 0 13H14" fill="none" stroke="#04140b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="29" r="4" fill="#04140b"/></svg>
+            <span>פנוי</span>
+          </a>
+          <p>מערכת חיישנים ואפליקציה לאיתור חניה פנויה ברחוב, בזמן אמת. פרויקט בשלב רעיון.</p>
+        </div>
+        <div>
+          <h4>עמודים</h4>
+          <ul>
+            <li><a href="index.html">בית</a></li>
+            <li><a href="technology.html">הטכנולוגיה</a></li>
+            <li><a href="app.html">האפליקציה</a></li>
+            <li><a href="plan.html">תוכנית וקשר</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>פרויקט</h4>
+          <ul>
+            <li><a href="plan.html#roadmap">מפת דרכים</a></li>
+            <li><a href="plan.html#faq">שאלות נפוצות</a></li>
+            <li><a href="plan.html#contact">יצירת קשר</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> פנוי · כל הזכויות שמורות</span>
+        <span>התמונות באתר הן הדמיות שנוצרו בבינה מלאכותית (Magnific)</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

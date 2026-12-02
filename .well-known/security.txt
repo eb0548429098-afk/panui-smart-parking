@@ -1,0 +1,5 @@
+# Replace the Contact line with a real address before publishing (RFC 9116)
+Contact: mailto:security@example.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: he, en
+Policy: https://example.com/SECURITY

@@ -1,0 +1,17 @@
+# OS / editor junk
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*.log
+
+# Secrets and local-only settings
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# Build / dependencies (if added later)
+node_modules/
+dist/
